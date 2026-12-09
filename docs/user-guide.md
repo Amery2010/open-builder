@@ -111,6 +111,23 @@ Storage Governance reports usage and offers cleanup for sessions, snapshots, arc
 
 Manage MCP and Skills from the chat toolbar. Remote HTTPS MCP supports Streamable HTTP or SSE, static headers, and OAuth. Desktop adds stdio servers. Enable servers and tools separately; changed tool definitions require review. Plan and subagents only receive the tools allowed by their mode and permissions.
 
+### Example: Floo
+
+[Floo](https://getfloo.com/docs/guides/mcp) is a remote MCP server that lets your agent build and run production web apps: hosting, Postgres, sign-in for people and agents, scheduled jobs, and storage, managed through MCP. To connect it, add a server from the chat toolbar with the Streamable HTTP transport, the URL `https://api.getfloo.com/mcp`, and a static `Authorization` header set to `Bearer <your Floo API key>`, or import this configuration and replace `${FLOO_KEY}` with your Floo API key first:
+
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": { "Authorization": "Bearer ${FLOO_KEY}" }
+    }
+  }
+}
+```
+
+Then enable the server and the Floo tools you want, such as `list_apps`, `create_app`, and `list_deploys`, and review their definitions as described above.
+
 Enabled Skills expose metadata for discovery. Full instructions load through `read_skill` or an explicit selection for the next message; that selection also applies to subagents and clears after sending. Imported Skills start with discovery disabled. Skill scripts require desktop capability, the developer switch, and per-call approval.
 
 Firecrawl is the default search service; Tavily, Exa, and supported provider-native search are optional. Failed page reads can fall back to Jina Reader. Image search supports Pixabay and Unsplash. Configure credentials where required.

@@ -111,6 +111,23 @@ Design Review 可以使用上传截图，或采集声明的原型页面与视口
 
 通过聊天工具栏管理 MCP 与 Skills。远程 HTTPS MCP 支持 Streamable HTTP、SSE、静态请求头与 OAuth，桌面端另支持 stdio。服务和工具可以分别启用，工具定义变化后需要审核；Plan 与子代理仅获得模式和权限允许的工具。
 
+### 示例：Floo
+
+[Floo](https://getfloo.com/docs/guides/mcp) 是一个远程 MCP 服务，让代理通过 MCP 构建并运行生产级 Web 应用，包括托管、Postgres、面向用户与代理的登录、定时任务与文件存储。连接方式：在聊天工具栏添加服务，选择 Streamable HTTP 传输，URL 填 `https://api.getfloo.com/mcp`，并设置静态 `Authorization` 请求头为 `Bearer <你的 Floo API Key>`；也可以导入以下配置，但请先将 `${FLOO_KEY}` 替换为你的 Floo API Key：
+
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": { "Authorization": "Bearer ${FLOO_KEY}" }
+    }
+  }
+}
+```
+
+然后按上文所述启用该服务以及需要的 Floo 工具（如 `list_apps`、`create_app`、`list_deploys`），并审核其工具定义。
+
 启用的 Skill 只向自动发现提供元数据，完整指令通过 `read_skill` 或下一条消息的明确选择加载。所选 Skill 同时适用于子代理，并在发送后清空。导入的 Skill 默认不启用自动发现。Skill 脚本需要桌面能力、开发者开关和逐次批准。
 
 默认搜索服务为 Firecrawl，也可选择 Tavily、Exa 或受支持服务的原生搜索。网页读取失败时可以回退到 Jina Reader。图片搜索支持 Pixabay 与 Unsplash，请按所选服务配置凭据。

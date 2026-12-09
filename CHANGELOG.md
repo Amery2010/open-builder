@@ -13,6 +13,7 @@ Tagged versions use their Git tag date. Versions 1.4.0 through 1.7.0 were not ta
 ### Added
 
 - Added a standalone project CLI, local stdio MCP server, and portable workflow Skill. See the [headless guide](docs/headless.md) and [CLI release notes](packages/cli/CHANGELOG.md) for setup and package details.
+- Added a worked Floo remote MCP example to the user guide (and its zh-CN mirror), showing the Streamable HTTP URL and `Authorization` header setup.
 
 ### Fixed
 
